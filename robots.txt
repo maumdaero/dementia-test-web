@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maumdaero.github.io/dementia-test-web/sitemap.xml
