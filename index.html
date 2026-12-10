@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마음기억 — 치매 자가 선별 및 인지기능 테스트</title>
+  <meta name="description" content="어르신과 가족을 위한 쉽고 따뜻한 인지기능 자가 테스트 및 치매 선별 문진표 웹 앱" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-font-size="normal">
+  <!-- 상단 고정 헤더 -->
+  <header class="app-header">
+    <div class="header-inner">
+      <button type="button" class="brand" id="btn-home-logo" aria-label="처음 화면으로 이동">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="#1E5F54"/>
+            <path d="M14 7C10.5 7 8 9.4 8 12.6C8 14.5 9 16.1 10.5 17.1V19.5C10.5 20.1 11 20.5 11.5 20.5H16.5C17 20.5 17.5 20.1 17.5 19.5V17.1C19 16.1 20 14.5 20 12.6C20 9.4 17.5 7 14 7Z" stroke="#FAF8F4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11.5 22.5H16.5" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14 10.5V14M12.25 12.25H15.75" stroke="#FAF8F4" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>마음기억</strong>
+          <small>인지기능 자가 선별</small>
+        </span>
+      </button>
+
+      <div class="header-controls">
+        <div class="font-control" role="group" aria-label="글자 크기 조절">
+          <span class="control-label">글자</span>
+          <button type="button" class="font-btn active" data-size="normal" aria-pressed="true">보통</button>
+          <button type="button" class="font-btn" data-size="large" aria-pressed="false">크게</button>
+          <button type="button" class="font-btn" data-size="xlarge" aria-pressed="false">아주 크게</button>
+        </div>
+
+        <button type="button" class="tts-toggle" id="btn-tts-toggle" aria-pressed="false" title="문제 음성 읽어주기 켜기/끄기">
+          <span class="tts-icon" aria-hidden="true">🔊</span>
+          <span class="tts-label">음성 안내 꺼짐</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container" id="app-main">
+    <!-- 1. 홈 화면 -->
+    <section id="view-home" class="view active" aria-labelledby="home-title">
+      <div class="hero-card">
+        <span class="hero-badge">무료 자가 선별 · 개인정보 미수집</span>
+        <h1 id="home-title">오늘의 기억력과 인지 건강,<br />편안하게 확인해 보세요</h1>
+        <p class="hero-desc">
+          복잡한 절차 없이 어르신 혼자서도, 가족과 함께도 쉽게 진행할 수 있습니다.
+          글자가 작다면 오른쪽 위에서 <strong>‘크게’</strong> 또는 <strong>‘아주 크게’</strong>를 눌러 조절해 주세요.
+        </p>
+
+        <div class="mode-grid">
+          <article class="mode-card primary-mode">
+            <div class="mode-tag">약 3~5분 소요 · 6개 영역</div>
+            <h2>인지기능 직접 테스트</h2>
+            <p>
+              오늘 날짜, 단어 기억하기, 간단한 계산, 시계 읽기, 도형 찾기 등
+              6가지 인지 영역을 직접 풀어보며 확인합니다.
+            </p>
+            <ul class="mode-points">
+              <li>지남력 · 기억등록 · 지연회상</li>
+              <li>주의집중/계산 · 시공간 · 언어판단</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-lg" id="btn-start-cognitive">
+              인지기능 테스트 시작하기
+            </button>
+          </article>
+
+          <article class="mode-card secondary-mode">
+            <div class="mode-tag">약 2분 소요 · 10문항</div>
+            <h2>일상생활 치매 선별 문진표</h2>
+            <p>
+              최근 1년간 일상생활에서 느낀 기억력·판단력 변화를
+              본인이나 보호자가 체크하는 간편 설문입니다.
+            </p>
+            <ul class="mode-points">
+              <li>KDSQ 선별 기준 참고 구성</li>
+              <li>보호자·가족 대리 체크 가능</li>
+            </ul>
+            <button type="button" class="btn btn-secondary btn-lg" id="btn-start-checklist">
+              일상생활 문진표 시작하기
+            </button>
+          </article>
+        </div>
+
+        <div class="disclaimer-box" role="note">
+          <strong>안내 말씀</strong>
+          <p>
+            본 테스트는 인지 건강 상태를 가볍게 점검해 보는 <strong>자가 선별 참고 도구</strong>이며,
+            의학적 진단을 대신할 수 없습니다. 검사 결과는 브라우저(기기) 내에만 저장되며 외부로 전송되지 않습니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 이전 검사 기록 -->
+      <section class="history-section" id="home-history-section" aria-labelledby="history-title">
+        <div class="section-header">
+          <h2 id="history-title">최근 검사 기록</h2>
+          <button type="button" class="btn-text-danger" id="btn-clear-history" hidden>기록 모두 지우기</button>
+        </div>
+        <div id="history-list" class="history-list">
+          <p class="empty-history">아직 저장된 검사 기록이 없습니다. 테스트를 완료하면 이곳에 날짜별로 기록됩니다.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- 2. 인지기능 직접 테스트 화면 -->
+    <section id="view-cognitive" class="view" aria-live="polite" hidden>
+      <div class="test-shell">
+        <div class="test-topbar">
+          <button type="button" class="btn-back" id="btn-cog-exit">← 처음으로</button>
+          <span class="step-badge" id="cog-domain-badge">1단계 · 지남력</span>
+          <span class="step-counter" id="cog-step-counter">1 / 12</span>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="cog-progress-bar">
+          <div class="progress-fill" id="cog-progress-fill" style="width: 0%"></div>
+        </div>
+
+        <div class="question-card" id="cog-question-container">
+          <!-- 동적 렌더링 영역 -->
+        </div>
+
+        <div class="question-footer">
+          <button type="button" class="btn btn-outline" id="btn-cog-speak" title="현재 문제 다시 듣기">
+            🔊 문제 읽어주기
+          </button>
+          <div class="footer-right">
+            <button type="button" class="btn btn-outline" id="btn-cog-prev" hidden>이전</button>
+            <button type="button" class="btn btn-primary" id="btn-cog-next" disabled>다음으로</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 일상생활 치매 선별 문진표 화면 -->
+    <section id="view-checklist" class="view" aria-live="polite" hidden>
+      <div class="test-shell">
+        <div class="test-topbar">
+          <button type="button" class="btn-back" id="btn-chk-exit">← 처음으로</button>
+          <span class="step-badge">일상생활 선별 문진표</span>
+          <span class="step-counter" id="chk-step-counter">1 / 10</span>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="chk-progress-bar">
+          <div class="progress-fill" id="chk-progress-fill" style="width: 0%"></div>
+        </div>
+
+        <div class="question-card" id="chk-question-container">
+          <!-- 동적 렌더링 영역 -->
+        </div>
+
+        <div class="question-footer">
+          <button type="button" class="btn btn-outline" id="btn-chk-speak">
+            🔊 문항 읽어주기
+          </button>
+          <div class="footer-right">
+            <button type="button" class="btn btn-outline" id="btn-chk-prev" hidden>이전</button>
+            <button type="button" class="btn btn-primary" id="btn-chk-next" disabled>다음으로</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 결과 화면 -->
+    <section id="view-result" class="view" aria-labelledby="result-heading" hidden>
+      <div class="result-shell">
+        <div class="result-hero" id="result-hero">
+          <span class="result-type-badge" id="result-type-badge">인지기능 테스트 결과</span>
+          <h1 id="result-heading">결과 분석이 완료되었습니다</h1>
+          <div class="score-display">
+            <div class="score-ring" id="result-score-ring">
+              <span class="score-number" id="result-score-value">0</span>
+              <span class="score-total" id="result-score-total">/ 100점</span>
+            </div>
+            <div class="score-summary">
+              <span class="status-pill" id="result-status-pill">양호</span>
+              <p class="status-headline" id="result-headline"></p>
+              <p class="status-description" id="result-description"></p>
+              <p class="result-date" id="result-date"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 영역별 세부 결과 -->
+        <div class="result-card" id="result-breakdown-card">
+          <h2 id="result-breakdown-title">영역별 세부 점수</h2>
+          <div id="result-breakdown-list" class="breakdown-list">
+            <!-- 동적 렌더링 -->
+          </div>
+        </div>
+
+        <!-- 도움 및 상담 안내 -->
+        <div class="result-card help-card">
+          <h2>전문 상담 및 무료 검사 안내</h2>
+          <p class="help-intro">
+            만 60세 이상 어르신은 전국 보건소 <strong>치매안심센터</strong>에서
+            <strong>무료로 치매 선별검사</strong>를 받으실 수 있습니다.
+          </p>
+          <div class="help-grid">
+            <div class="help-item">
+              <span class="help-label">중앙치매센터 치매상담콜센터 (24시간)</span>
+              <a href="tel:1899-9988" class="help-phone">☎ 1899-9988</a>
+            </div>
+            <div class="help-item">
+              <span class="help-label">두뇌 건강을 위한 일상 수칙</span>
+              <ul class="tips-list">
+                <li>매일 30분 이상 가볍게 걷기 등 규칙적인 운동</li>
+                <li>책 읽기, 퍼즐, 가족·이웃과 자주 대화하기</li>
+                <li>고혈압·당뇨 관리 및 충분한 수면 유지하기</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="disclaimer-box" role="note">
+          <strong>참고 사항</strong>
+          <p>
+            본 결과는 선별 목적의 참고 자료이며 의학적 진단이 아닙니다.
+            일상생활에서 기억력 저하나 혼란이 지속된다면 신경과·정신건강의학과 또는 가까운 치매안심센터에 방문해 정확한 진료를 받아보시길 권장합니다.
+          </p>
+        </div>
+
+        <div class="result-actions no-print">
+          <button type="button" class="btn btn-primary btn-lg" id="btn-print-result">결과지 인쇄 / PDF 저장</button>
+          <button type="button" class="btn btn-secondary btn-lg" id="btn-retry-other">다른 테스트 해보기</button>
+          <button type="button" class="btn btn-outline btn-lg" id="btn-back-home">처음 화면으로</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer no-print">
+    <p>마음기억 치매 자가 선별 웹 · 모든 데이터는 사용자의 기기 안에서만 처리됩니다.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
